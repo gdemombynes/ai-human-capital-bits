@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI &amp; Human Capital Bits — The Complete Collection</title>
+<meta name="description" content="The complete archive of AI & Human Capital Bits — quick bits of emerging knowledge on AI and human capital from the Human Capital Project team." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,780&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+<style>
+:root {
+  --navy:#071c39; --navy2:#0e2a56; --ink:#1c2534; --muted:#5b6779;
+  --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f0;
+  --cyan:#0aa2c0; --gold:#f2b135; --link:#0b62c4;
+  --evidence:#0e9f6e; --rethink:#e07c1f; --signal:#2467d6; --question:#8250df;
+  --data:#0d9494; --win:#c9a010; --brain:#d6467a; --field:#1a9e63; --evals:#657ae8; --other:#64748b;
+  --radius:16px;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a { color:var(--link); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+/* ---------- hero ---------- */
+.hero {
+  position:relative; overflow:hidden; color:#eef4ff; padding:72px 24px 96px;
+  background:
+    radial-gradient(1100px 500px at 12% -10%, rgba(10,162,192,.35), transparent 60%),
+    radial-gradient(900px 480px at 88% 0%, rgba(242,177,53,.22), transparent 55%),
+    radial-gradient(700px 500px at 55% 110%, rgba(130,80,223,.25), transparent 60%),
+    linear-gradient(160deg, var(--navy) 0%, var(--navy2) 60%, #123a75 100%);
+}
+.hero-inner { max-width:980px; margin:0 auto; text-align:center; }
+.hero-kicker {
+  display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:#9fd7e8;
+  border:1px solid rgba(159,215,232,.35); padding:7px 16px; border-radius:999px;
+  background:rgba(255,255,255,.05); backdrop-filter:blur(4px);
+}
+.hero h1 {
+  font-family:"Fraunces",Georgia,serif; font-weight:780; font-size:clamp(40px,6.4vw,72px);
+  line-height:1.04; margin:26px 0 18px; letter-spacing:-.015em;
+  background:linear-gradient(100deg,#ffffff 20%,#bfe7f2 55%,#f6cf7d 90%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p.tag { max-width:640px; margin:0 auto; font-size:18px; color:#c5d3ea; }
+.hero-stats { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
+.stat {
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  border-radius:14px; padding:12px 22px; min-width:132px; backdrop-filter:blur(4px);
+}
+.stat b { display:block; font-size:26px; font-weight:700; color:#fff; }
+.stat span { font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:#a8bdda; }
+.hero-wave { position:absolute; bottom:-1px; left:0; right:0; }
+.hero-wave svg { display:block; width:100%; height:54px; }
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  box-shadow:0 4px 18px rgba(7,28,57,.06);
+}
+.toolbar-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; gap:14px; padding:10px 20px; }
+.chips { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; flex:1; padding:4px 2px; }
+.chips::-webkit-scrollbar { display:none; }
+.chip {
+  flex:0 0 auto; font-size:13px; font-weight:600; color:#39516f;
+  padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#fff;
+  transition:all .15s ease;
+}
+.chip:hover { border-color:var(--cyan); color:var(--cyan); text-decoration:none; }
+.chip.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+.searchbox { position:relative; flex:0 0 250px; }
+.searchbox input {
+  width:100%; padding:9px 34px 9px 36px; border-radius:999px; border:1px solid var(--line);
+  background:#fff; font:14px "Inter",sans-serif; color:var(--ink); outline:none;
+  transition:border .15s ease, box-shadow .15s ease;
+}
+.searchbox input:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(10,162,192,.15); }
+.searchbox .icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#8aa0b8; font-size:14px; }
+.searchbox .clear {
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  border:0; background:#e8edf4; color:#57708c; width:20px; height:20px; border-radius:50%;
+  font-size:11px; line-height:1; cursor:pointer; display:none;
+}
+.search-count {
+  display:none; max-width:1200px; margin:0 auto; padding:6px 22px 8px; font-size:13px; color:var(--muted);
+}
+
+/* ---------- main ---------- */
+main { max-width:900px; margin:0 auto; padding:44px 20px 60px; }
+.edition {
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  margin-bottom:34px; box-shadow:0 2px 10px rgba(7,28,57,.05);
+  overflow:hidden; scroll-margin-top:76px;
+}
+.edition--latest { border-color:rgba(10,162,192,.5); box-shadow:0 6px 26px rgba(10,162,192,.14); }
+.edition-head {
+  display:flex; align-items:center; gap:18px; padding:22px 26px;
+  background:linear-gradient(120deg,#f8fafd, #eef3fa); border-bottom:1px solid var(--line);
+}
+.edition-no {
+  flex:0 0 auto; width:58px; height:58px; border-radius:16px; display:grid; place-items:center;
+  background:linear-gradient(140deg,var(--navy),#1b4a8f); color:#fff;
+  font-family:"Fraunces",serif; font-size:19px; font-weight:650;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 4px 12px rgba(7,28,57,.25);
+}
+.edition-label {
+  font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#7189a8;
+  display:flex; align-items:center; gap:10px;
+}
+.latest-badge {
+  background:linear-gradient(90deg,var(--cyan),#2ec4de); color:#fff; font-size:10.5px;
+  padding:3px 10px; border-radius:999px; letter-spacing:.1em;
+}
+.edition-title {
+  font-family:"Fraunces",Georgia,serif; font-weight:650; font-size:clamp(20px,2.6vw,26px);
+  line-height:1.22; margin:4px 0 0; color:var(--navy);
+}
+.edition-bits { padding:10px 26px 24px; }
+
+/* ---------- bits ---------- */
+.bit { position:relative; padding:18px 0 6px 20px; margin-top:14px; }
+.bit::before {
+  content:""; position:absolute; left:0; top:24px; bottom:12px; width:4px; border-radius:4px;
+  background:var(--kc, var(--other));
+}
+.bit--evidence { --kc:var(--evidence); } .bit--rethink { --kc:var(--rethink); }
+.bit--signal { --kc:var(--signal); }    .bit--question { --kc:var(--question); }
+.bit--data { --kc:var(--data); }        .bit--win { --kc:var(--win); }
+.bit--brain { --kc:var(--brain); }      .bit--field { --kc:var(--field); }
+.bit--evals { --kc:var(--evals); }      .bit--other { --kc:var(--other); }
+.bit + .bit { border-top:1px dashed var(--line); }
+.bit-head { display:flex; gap:14px; align-items:flex-start; }
+.bit-emoji {
+  flex:0 0 auto; width:40px; height:40px; display:grid; place-items:center; font-size:20px;
+  background:color-mix(in srgb, var(--kc) 12%, white); border:1px solid color-mix(in srgb, var(--kc) 28%, white);
+  border-radius:12px;
+}
+.bit-kind {
+  display:inline-block; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--kc); margin-bottom:3px;
+}
+.bit-title { font-size:18.5px; line-height:1.35; margin:0; font-weight:650; color:var(--ink); font-family:"Fraunces",Georgia,serif; }
+.bit p { margin:12px 0 10px; color:#2c3648; }
+.bit-list { margin:8px 0 10px; padding-left:24px; }
+.bit-list li { margin:6px 0; color:#2c3648; }
+.bit a { font-weight:600; border-bottom:1.5px solid rgba(11,98,196,.25); }
+.bit a:hover { border-bottom-color:var(--link); text-decoration:none; }
+.bit-figure { margin:16px 0 10px; }
+.bit-figure img {
+  max-width:min(560px,100%); border-radius:12px; border:1px solid var(--line);
+  box-shadow:0 3px 14px rgba(7,28,57,.1); display:block;
+}
+mark { background:#ffe9a8; border-radius:3px; padding:0 2px; }
+
+/* ---------- misc ---------- */
+.no-results {
+  display:none; text-align:center; color:var(--muted); padding:60px 0; font-size:17px;
+}
+footer {
+  background:var(--navy); color:#b9c9e2; padding:46px 24px 56px; margin-top:30px;
+}
+.footer-inner { max-width:820px; margin:0 auto; text-align:center; font-size:14.5px; line-height:1.8; }
+.footer-inner .logo { font-family:"Fraunces",serif; font-size:20px; color:#fff; margin-bottom:12px; }
+.footer-inner em { color:#dce7f7; }
+#toTop {
+  position:fixed; right:22px; bottom:22px; width:44px; height:44px; border-radius:50%;
+  border:0; background:var(--navy); color:#fff; font-size:18px; cursor:pointer; display:none;
+  box-shadow:0 6px 18px rgba(7,28,57,.35); z-index:60;
+}
+#toTop:hover { background:#1b4a8f; }
+@media (max-width:720px) {
+  .toolbar-inner { flex-wrap:wrap; }
+  .searchbox { flex:1 1 100%; order:-1; margin-bottom:2px; }
+  .edition-head { padding:18px; } .edition-bits { padding:8px 18px 18px; }
+  .hero { padding:56px 18px 84px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-kicker">🧠 Human Capital Project · World Bank</span>
+    <h1>AI &amp; Human Capital Bits</h1>
+    <p class="tag">Quick bits of emerging knowledge on AI and human capital — the complete collection, from the first edition to the latest.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>30</b><span>Editions</span></div>
+      <div class="stat"><b>90</b><span>Bits</span></div>
+      <div class="stat"><b>191</b><span>Curated links</span></div>
+    </div>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path d="M0,30 C240,58 480,0 720,14 C960,28 1200,52 1440,24 L1440,54 L0,54 Z" fill="#f4f6fa"/></svg></div>
+</header>
+
+<nav class="toolbar" aria-label="Editions">
+  <div class="toolbar-inner">
+    <div class="chips" id="chips"><a class="chip" href="#edition-29" data-target="edition-29">#29</a><a class="chip" href="#edition-28" data-target="edition-28">#28</a><a class="chip" href="#edition-27" data-target="edition-27">#27</a><a class="chip" href="#edition-26" data-target="edition-26">#26</a><a class="chip" href="#edition-25" data-target="edition-25">#25</a><a class="chip" href="#edition-24" data-target="edition-24">#24</a><a class="chip" href="#edition-23" data-target="edition-23">#23</a><a class="chip" href="#edition-22" data-target="edition-22">#22</a><a class="chip" href="#edition-21" data-target="edition-21">#21</a><a class="chip" href="#edition-20" data-target="edition-20">#20</a><a class="chip" href="#edition-19" data-target="edition-19">#19</a><a class="chip" href="#edition-18" data-target="edition-18">#18</a><a class="chip" href="#edition-17" data-target="edition-17">#17</a><a class="chip" href="#edition-16" data-target="edition-16">#16</a><a class="chip" href="#edition-15" data-target="edition-15">#15</a><a class="chip" href="#edition-14" data-target="edition-14">#14</a><a class="chip" href="#edition-13" data-target="edition-13">#13</a><a class="chip" href="#edition-12" data-target="edition-12">#12</a><a class="chip" href="#edition-11" data-target="edition-11">#11</a><a class="chip" href="#edition-10" data-target="edition-10">#10</a><a class="chip" href="#edition-9" data-target="edition-9">#9</a><a class="chip" href="#edition-8" data-target="edition-8">#8</a><a class="chip" href="#edition-7" data-target="edition-7">#7</a><a class="chip" href="#summer-special" data-target="summer-special">Summer ☀️</a><a class="chip" href="#edition-6" data-target="edition-6">#6</a><a class="chip" href="#edition-5" data-target="edition-5">#5</a><a class="chip" href="#edition-4" data-target="edition-4">#4</a><a class="chip" href="#edition-3" data-target="edition-3">#3</a><a class="chip" href="#edition-2" data-target="edition-2">#2</a><a class="chip" href="#edition-1" data-target="edition-1">#1</a></div>
+    <div class="searchbox">
+      <span class="icon">🔎</span>
+      <input id="search" type="search" placeholder="Search all bits…" autocomplete="off" />
+      <button class="clear" id="clearSearch" aria-label="Clear search">✕</button>
+    </div>
+  </div>
+  <div class="search-count" id="searchCount"></div>
+</nav>
+
+<main id="editions">
+
+<article class="edition edition--latest" id="edition-29">
+  <header class="edition-head">
+    <div class="edition-no"><span>#29</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #29 <span class="latest-badge">Latest</span></span>
+      <h2 class="edition-title">COGNITIVE SURRENDER, A SIMPLE FIX, &amp; WHO IS READING US</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">Cognitive Surrender</h3>
+</div></div>
+<p>There is now a real pile of evidence that guided, carefully designed AI can help students learn. But, what happens when AI is unguided, in the wild?. <a href="https://carlhendrick.substack.com/p/the-death-of-the-university-degree" target="_blank" rel="noopener">Carl Hendrick has the sharpest read on it</a>: most of the time it is used to not think. He calls this a “cognitive surrender”, where students hand the whole task to AI rather than offloading a single step. An analysis of <a href="https://arxiv.org/abs/2605.21629" target="_blank" rel="noopener">million of math learning interactions</a> found that once students could easily outsource math problems to GenAI, study time fell by roughly a third while retention of knowledge fell by about 25%. A separate study of <a href="https://cepr.org/publications/dp21577" target="_blank" rel="noopener">more than 26,000 students</a> saw homework scores rise by 18% while exam scores fell 20% in six months. For more: Gabriel on <a href="https://blogs.worldbank.org/en/investinpeople/a-warning-shot-for-human-capital--evidence-of-an-ai-learning-pen" target="_blank" rel="noopener">why this is a warning shot for human capital</a>, and <a href="https://blogs.worldbank.org/en/investinpeople/how-can-we-equip-people-to-ride-the-ai-wave" target="_blank" rel="noopener">what actually equips people to ride the AI wave.</a></p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">A Promising Fix: Think First, AI Later</h3>
+</div></div>
+<p>If the damage comes from AI doing the thinking before the student does, one promising response is not to ban the tool but to change when it shows up. In <a href="https://doi.org/10.1007/s10648-026-10118-7" target="_blank" rel="noopener">an early trial</a>, students asked to brainstorm their own creative ideas before consulting AI later outperformed everyone, including those who worked unaided the whole time, on a second creative task done without AI.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Who Is Reading All This?</h3>
+</div></div>
+<p>We pulled every World Bank Digital and AI publication across Education, Health, and Social Protection into one <a href="https://ezequielmolina-lang.github.io/wb-downloads-dashboard/hd-digital-ai.html" target="_blank" rel="noopener">searchable dashboard</a>. The picture is striking: 433,000 downloads across 219 countries &amp; territories, with Peru third in the world and more than half of every read going to a title with the word “AI” in it. The point is not the scoreboard, it is that our own evidence is finally easy to find. So this summer, open one, read it properly, and pass it to someone who should.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-28">
+  <header class="edition-head">
+    <div class="edition-no"><span>#28</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #28 </span>
+      <h2 class="edition-title">Nothing Automatic About It</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Who Gets the New Jobs?</h3>
+</div></div>
+<p>Who will hold the new jobs of the AI future? Technological waves both wipe out traditional roles and create new jobs that didn’t exist before. In <a href="https://economics.mit.edu/sites/default/files/2026-04/New-vs-More-ARE-20260315.pdf?utm_source=substack&amp;utm_medium=email" target="_blank" rel="noopener">What Makes New Work Different from More Work?</a> David Autor and co-authors show that in the United States such new jobs have been largely held by the young and those with more schooling—and pay a sustained wage premium. Assuming this pattern continues to hold, investments in education will continue to be critical to prepare people for the AI era.</p>
+</div><div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Food For Thought</span>
+<h3 class="bit-title">A Papal Word on AI</h3>
+</div></div>
+<p>Last week Pope Leo XIV issued an encyclical letter <a href="https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html" target="_blank" rel="noopener">On Safeguarding the Human Person in the Time of the Artificial Intelligence</a>. The new letter calls for AI to be used for the betterment of humanity. For a full summary, see this visually stunning <a href="https://notebooklm.google.com/notebook/86b08d5e-55b8-4731-b6b0-9e983ef5eafc/artifact/1597800c-5ea5-45a1-bc27-7c16f3ff41e1" target="_blank" rel="noopener">slide deck prepared with NotebookLM.</a></p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">A Nobel Warning</h3>
+</div></div>
+<p>Also last week, Nobel laureate Daron Acemoglu presented a talk at the Bank on “Not All is Well with AI.” He argued that despite the presumption among economists that technology is always beneficial, there is no guarantee, citing his <a href="https://www.annualreviews.org/content/journals/10.1146/annurev-economics-091823-025129" target="_blank" rel="noopener">research</a> showing that it took decades for widespread gains to materialize from the early Industrial Revolution. He said we are too much on a path of using AI to automate rather than complement workers, and he endorsed the Pope’s effort to spur a broad conversation on our AI future. See below a slide from his talk.</p>
+<figure class="bit-figure"><a href="assets/img/p03_60.png" target="_blank" rel="noopener"><img src="assets/img/p03_60.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-27">
+  <header class="edition-head">
+    <div class="edition-no"><span>#27</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #27 </span>
+      <h2 class="edition-title">GIG GUARDRAILS, GROUNDED GAINS, AND GRADED GAPS</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--field">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🌍</span>
+<div class="bit-titles">
+<span class="bit-kind">From The Field</span>
+<h3 class="bit-title">Gig Workers and AI managers: Algorithmic Pay Cuts, Surveillance, and Lockouts</h3>
+</div></div>
+<p>Human Rights Watch’s new <a href="https://www.hrw.org/feature/2026/05/13/algorithms-of-exploitation/rights-abuses-in-the-gig-economy-and-the-global-fight" target="_blank" rel="noopener">Algorithms of Exploitation</a> interviews gig workers in 9 countries including India, Kenya, Pakistan, Mexico, and the UAE to show how <a href="https://www.ilo.org/topics-and-sectors/artificial-intelligence" target="_blank" rel="noopener">AI-driven algorithmic management</a> varies pay for the same task, scores worker performance, automates account suspensions, and feeds pervasive surveillance, often with no transparency or recourse. Protecting gig workers in the platform economy will be the focus of June’s <a href="https://www.ilo.org/international-labour-conference/114th-session-international-labour-conference" target="_blank" rel="noopener">International Labour Conference.</a></p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">An AI Companion Eased Anxiety and Depression in a Randomized Trial</h3>
+</div></div>
+<p>May is Mental Health Awareness Month, and mental health promotion, prevention, care, and recovery support are critical components of Universal Health Coverage (UHC). On leveraging AI for mental health support: a <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2847751" target="_blank" rel="noopener">recently published RCT</a> tested the <a href="https://kai.ai/" target="_blank" rel="noopener">Kai.ai</a> chat agent and found significant drops in anxiety and depression. Kai operates with a human in the loop model, which includes a trigger function to enable immediate human intervention.</p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">Stanford Reviewed 800 Studies on AI in Schools. Only 20 Held Up.</h3>
+</div></div>
+<p>A new <a href="https://scale.stanford.edu/ai" target="_blank" rel="noopener">Stanford SCALE review</a> screened more than 800 K-12 studies on AI with only 20 meeting the <a href="https://ies.ed.gov/ncee/WWC/" target="_blank" rel="noopener">What Works Clearinghouse</a> causal evidence bar. Their <a href="https://scale.stanford.edu/sites/default/files/The%20Evidence%20Base%20on%20AI%20in%20K-12%20Report.pdf" target="_blank" rel="noopener">findings</a>: Students do better while using AI, but the effects fade once AI is taken away, suggesting reliance over learning. Tools that scaffold students through problems beat general-purpose chatbots, mostly used in LMICs. These general-purpose chatbots, in some cases, left users worse off than peers with textbooks. Teacher-facing AI for planning and feedback look more consistently positive.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-26">
+  <header class="edition-head">
+    <div class="edition-no"><span>#26</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #26 </span>
+      <h2 class="edition-title">AI ECON WITH JON STEWART, ANTHROPIC RESEARCH, &amp; PERSONALIZED LEARNING</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">Laugh and Learn</h3>
+</div></div>
+<p>In a highly entertaining <a href="https://www.youtube.com/watch?v=RB_WmoH5nQ4" target="_blank" rel="noopener">podcast</a> with Jon Stewart, economists Daron Acemoglu and David Autor warned that society isn’t ready for AI: students lack guardrails, and we still need human expertise despite automation. They argue the real risk is not job loss but jobs where skilled labor isn’t valued. As policy responses, they propose wage insurance, universal basic capital, tax reform, and democratic oversight of AI development.</p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">The Research Frontier</h3>
+</div></div>
+<p>The Anthropic Institute announces it’s <a href="https://www.anthropic.com/research/anthropic-institute-agenda" target="_blank" rel="noopener">research agenda</a>. A couple points of interest: “How will AI change jobs and employment in different parts of the economy?. How will these changes vary across regions and countries?” and “In the same way that social media led to behavioral changes in people, AI may shape human behavior. What kinds of monitoring or measurement can inform researchers about this dynamic?”</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Can AI-Guided Personalized Education be Scaled?</h3>
+</div></div>
+<p>This <a href="https://www.nber.org/papers/w34950" target="_blank" rel="noopener">new NBER paper</a> tested whether personalized recommendations and collaborative filtering could increase interaction and use of an English-learning app for children. The pilot RCT engaged 7,750 young learners in India. Those with personalized recommendations boosted engagement by 60%. When scaled app-wide, the five-month impact was 2.5 times larger than in the original trial; a striking result in a field where scaled-up interventions routinely underperform. The paper suggests that algorithmic personalization can defy the usual “voltage drop”. Yet the gains were front-loaded: returns diminished as students exhausted the best content in the app, indicating that content availability rather than algorithmic sophistication becomes the binding constraint.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-25">
+  <header class="edition-head">
+    <div class="edition-no"><span>#25</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #25 </span>
+      <h2 class="edition-title">SPRING MEETINGS TO SKILLS BUILDING</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">AI and Human Capital at the 2026 Spring Meetings</h3>
+</div></div>
+<p>The 2026 Spring Meetings put jobs, digital infrastructure, and human capital in the center of global development conversations. <a href="https://live.worldbank.org/en/event/2026/spring-meetings-deliver-digital-health-care" target="_blank" rel="noopener">Delivering Digital Health Care to 1.5 Billion People</a> brought together World Bank Group staff and IFC portfolio investment Kera Health Platforms to explore how digital and AI-enabled primary health care is already improving access and efficiency in countries like Senegal. A second session, Small AI, Big Impact: When Policy and Technology Create Opportunity for All, examined how affordable, context-appropriate AI solutions can drive impact in health, agriculture, and education in resource-constrained settings. Watch more recordings on <a href="https://live.worldbank.org/en/series/2026/spring-meetings" target="_blank" rel="noopener">World Bank Live.</a></p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Stanford’s 2026 AI Index Report</h3>
+</div></div>
+<p>Stanford released the <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf" target="_blank" rel="noopener">2026 Artificial Intelligence Index Report</a>; 423 pages of independently sourced data on AI&#x27;s trajectory. The headline from co-chairs Yolanda Gil and Raymond Perrault sets the tone: &quot;The data does not point in a single direction. It reveals a field that is scaling faster than the systems around it can adapt.&quot; AI experts and the public are very far apart on whether AI will help people do their jobs: 73% of experts say yes, only 23% of the public agrees. Consider the report required background reading for anyone shaping AI-related policy or operational work.</p>
+</div><div class="bit bit--brain">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧠</span>
+<div class="bit-titles">
+<span class="bit-kind">Train Your Brain</span>
+<h3 class="bit-title">Learn AI straight from the Source</h3>
+</div></div>
+<p>Building genuine AI fluency remains one of the highest-return personal investments you can make right now. All four major AI providers offer free, self-paced courses with certificates and no prior technical background requirements: <a href="https://www.anthropic.com/learn" target="_blank" rel="noopener">Anthropic Academy,</a> <a href="https://www.skills.google/" target="_blank" rel="noopener">Google Skills,</a> <a href="https://academy.openai.com/" target="_blank" rel="noopener">OpenAI Academy</a>, and <a href="https://learn.microsoft.com/en-us/ai/" target="_blank" rel="noopener">Microsoft Learn.</a></p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-24">
+  <header class="edition-head">
+    <div class="edition-no"><span>#24</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #24 </span>
+      
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--data">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📊</span>
+<div class="bit-titles">
+<span class="bit-kind">Data To Watch</span>
+<h3 class="bit-title">AI wrote 1,000 economics papers. It chose the easy method 79% of the time.</h3>
+</div></div>
+<p>The <a href="https://ape.socialcatalystlab.org/" target="_blank" rel="noopener">Social Catalyst Lab</a> automated 1,000 policy evaluation papers using AI agents — no human guidance. In head-to-head matchups against published articles, human papers win 82% of the time. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7441207581089480704/" target="_blank" rel="noopener">Paul Goldsmith-Pinkham’s analysis</a> reveals why: 79% of AI papers rely on difference-in-differences, the easiest estimator, compared to 35% in NBER working papers. Instrumental variables — harder but often more credible — drop from 30% to 11%. The AI isn’t cheating. It’s avoiding the hard parts of causal inference: judgment, identification, taste. Those are still human.</p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">Giving students AI does nothing. Teaching them how to use it changes everything.</h3>
+</div></div>
+<p>A <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6536142" target="_blank" rel="noopener">new RCT from Chile</a> (Gallegos, 2026) built a course-specific GPT for econometrics students. Encouraging adoption increased usage but had zero effect on grades. Providing guidance on how to use it — shifting from answer-seeking to tutor-style engagement — improved final exam scores by 0.21 SD and raised passing rates by 12 percentage points. The pattern holds across <a href="https://www.brookings.edu/articles/what-the-research-shows-about-generative-ai-in-tutoring/" target="_blank" rel="noopener">RCTs in Nigeria, Turkey, and India</a>. Access without guidance may be the new computer lab: widespread, expensive, and ineffective.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">AI won’t replace the researcher. But it’s changing what the job looks like.</h3>
+</div></div>
+<p>If AI alone defaults to the easiest methods, the real value is augmentation, not automation. Two economists are showing what that looks like. Chris Blattman launched <a href="https://claudeblattman.com/about/" target="_blank" rel="noopener">claudeblattman.com</a> — free AI workflows for research and project management, no code required. Scott Cunningham’s <a href="https://causalinf.substack.com/archive" target="_blank" rel="noopener">Claude Code series</a> (40 installments) documents using AI agents to learn econometrics, replicate papers, and audit results. The tools won’t do the thinking. They free up time for it.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-23">
+  <header class="edition-head">
+    <div class="edition-no"><span>#23</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #23 </span>
+      <h2 class="edition-title">PROMPTS, POLICY, AND PEDAGOGY</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">Why AI Policy Needs Imagination, Not Just Data</h3>
+</div></div>
+<p>A <a href="https://www.nature.com/articles/d41586-025-04053-w.epdf?sharing_token=wKWy9SGW457__4HKz73nv9RgN0jAjWel9jnR3ZoTv0OTLh_x9hb4BMRhXPCAux1UzW3Sb6v70af3iJpfMP4UgkzR3wePfwKoep8K3eaaj57Yulv6c9nTMeV8VfVhzFNnEWnFuNUJmvceJ7YuLU-Kf8tF-A2cc3blRN7D9vR2zQs%3D" target="_blank" rel="noopener">Nature commentary</a> from <a href="https://www.worldbank.org/en/events/2025/09/29/ai-future-human-capital-global-south-george-washington-university-knowledge-symposium" target="_blank" rel="noopener">AI &amp; Human Capital Symposium</a> keynote speaker Dan Björkegren flags that many AI studies focus on productivity gains, missing the bigger picture: labor markets, inequality, and the career panic reshaping what students study today. And <a href="https://www.anthropic.com/research/economic-index-march-2026-report" target="_blank" rel="noopener">Anthropic&#x27;s March 2026 Economic Index</a> report shows that experienced AI users use AI more productively, raising the likelihood of a growing gap between the AI-fluent and everyone else. This has a concrete implication for your own personal human capital investment: spend some time with the AI tool of your choice figuring out how to make it work for you.</p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">Can AI Modernize Education Without Leaving Students Behind?</h3>
+</div></div>
+<p>A new <a href="https://documents1.worldbank.org/curated/en/099609411142514872/pdf/IDU-2c378d78-1beb-40e2-889c-a389b89cd321.pdf" target="_blank" rel="noopener">WB report</a> looks at the education system in Bulgaria and underscores “an urgent need to expand professional training for teachers in AI and digital skills as well as to embed these competencies into the curriculum.”</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">More Help May Not Be Better</h3>
+</div></div>
+<p>Should students control when AI helps them? Probably not, according to a new Wharton <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5604932" target="_blank" rel="noopener">field experiment</a> with over 200 chess club students. Students were randomly assigned to either a self-regulated condition, where they could request help at any time by clicking a button, or a system-regulated condition, where the platform automatically provided AI tips at key moments. The result? Those with self-regulated on-demand help trained less, felt less accomplished, and quietly became AI-dependent, even knowing it was happening—ultimately achieving much lower performance gains. For human capital development, the implication seems to be that smarter guardrails matter as much as smarter tools.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-22">
+  <header class="edition-head">
+    <div class="edition-no"><span>#22</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #22 </span>
+      <h2 class="edition-title">The gap between what AI can do and what we&#x27;re ready for</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--data">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📊</span>
+<div class="bit-titles">
+<span class="bit-kind">Data To Watch</span>
+<h3 class="bit-title">While AI is far below theoretical capability, young workers start feeling its impact</h3>
+</div></div>
+<p>Anthropic’s new paper <a href="https://www.anthropic.com/research/labor-market-impacts" target="_blank" rel="noopener">Labor Market Impacts of AI</a> introduces “observed exposure,” a metric to measure what AI is actually being used for at work. The headline: there is a massive gap between AI’s theoretical capability and real-world adoption. In computer and math fields, theoretical exposure sits at 94%, but actual coverage is around 33%. The researchers find no systematic rise in unemployment for highly exposed workers, though hiring of younger workers has slowed in exposed occupations. A <a href="https://hbr.org/2026/03/research-how-ai-is-changing-the-labor-market" target="_blank" rel="noopener">Harvard Business School overview</a> puts it plainly: AI is reshaping white-collar work, not uniformly erasing it. Related, a <a href="https://www.dallasfed.org/research/economics/2026/0224" target="_blank" rel="noopener">Dallas Fed analysis</a> finds that wages are rising in AI-exposed occupations for experienced workers, while employment is falling for young entrants. AI appears to substitute for codifiable, textbook knowledge while complementing tacit, experiential knowledge.</p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">We are building AI for development faster than we know how to evaluate it</h3>
+</div></div>
+<p>The evaluation gap is getting more attention. The Center for Global Development <a href="https://www.cgdev.org/blog/london-convening-30-experts-align-how-evaluate-generative-ai-products-lmics" target="_blank" rel="noopener">convened 30 experts</a> (including our own Gabriel, manager of the Human Capital Project) to align on how to evaluate generative AI products in low- and middle-income countries. The push follows the earlier <a href="https://www.cgdev.org/blog/ai-evaluation-framework-for-the-development-sector" target="_blank" rel="noopener">AI evaluation framework</a> and a <a href="https://www.cgdev.org/blog/cutting-through-noise-four-investments-funders-can-make-raise-bar-ai-evaluation" target="_blank" rel="noopener">call for four key investments</a> to raise the bar on AI evaluation across global development. Before we ask whether specific tools improve outcomes, we need to also know if the human capital delivery systems around these tools are ready.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">AI agents are coming to health care. Are clinicians using them where it matters?</h3>
+</div></div>
+<p>A <a href="https://www.nature.com/articles/s44360-026-00082-5" target="_blank" rel="noopener">study published in Nature Health</a> evaluated an LLM-based clinical decision support system deployed across 16 primary care clinics in Kenya. The AI advice was largely sound: management guidance aligned with local guidelines in 99% of cases, hallucinations were rare (3.4%), and the per-consultation LLM inference costs were low. But what stands out is that the bigger challenge remains the human-AI interaction. Clinicians rarely changed decisions after reviewing AI output, and when they did act on AI advice, harmful suggestions were more likely to be followed than beneficial ones. The work ahead is not just building better models. It is designing systems clinicians trust enough to use when it matters, even while costs continue to go down.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-21">
+  <header class="edition-head">
+    <div class="edition-no"><span>#21</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #21 </span>
+      <h2 class="edition-title">How AI Is Reshaping Power, Skills, and Teaching</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Food For Thought</span>
+<h3 class="bit-title">Is AI Amplifying Sexism?</h3>
+</div></div>
+<p>In a provocative piece in the Financial Times, Laura Bates presents evidence that “<a href="https://giftarticle.ft.com/giftarticle/actions/redeem/9e1bd938-457a-4e89-9fa5-20cfb280289e" target="_blank" rel="noopener">we are sleepwalking into a new age of gender inequality, propelled at breathtaking speed by the implementation of untested AI tools</a>.” She argues that smart regulation can minimize harm while promoting trust in AI. See also this <a href="https://www.pbs.org/newshour/show/the-new-age-of-sexism-explores-how-misogyny-is-replicated-in-ai-and-emerging-tech" target="_blank" rel="noopener">interview with Bates</a> and <a href="https://www.laurabates.co.uk/author" target="_blank" rel="noopener">her recent book.</a></p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">AI That Works for Workers</h3>
+</div></div>
+<p>In a new NBER working paper, Acemoglu, Author, and Johnson flesh out the idea of “<a href="https://www.nber.org/papers/w34854" target="_blank" rel="noopener">pro-worker artificial intelligence.</a>” They sketch concrete examples of AI that makes “human skills and expertise more valuable by expanding worker capabilities.” While the paper is geared principally towards the United States, some of their policy ideas have broad applicability across countries, including shaping pro-worker AI in health care and education.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">High Level of AI Use by Teachers in Middle-Income Countries</h3>
+</div></div>
+<p>Our <a href="https://blogs.worldbank.org/en/investinpeople/from-predictions-to-practice--what-ai-usage-data-reveals-about-t" target="_blank" rel="noopener">analysis of recent Anthropic data</a> shows that a quarter of Claude use in MICs is associated with teaching (and half is associated with ICT). This matches other data suggesting AI use by teachers in developing countries is already widespread. Also, across all countries, Claude usage by occupation correlates with measures of “AI exposure” with one major exception: managers have high exposure but modest adoption.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-20">
+  <header class="edition-head">
+    <div class="edition-no"><span>#20</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #20 </span>
+      <h2 class="edition-title">AI Deskilling + Learning vs Performance + Algorithmic Targeting</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">AI Made Doctors Worse at Finding Cancer—But Is That the Right Question?</h3>
+</div></div>
+<p>A <a href="https://pubmed.ncbi.nlm.nih.gov/40816301/" target="_blank" rel="noopener">Lancet study</a> tracked 19 endoscopists before and after they started using AI to detect polyps. Three months later, when working without AI, their detection rate dropped from 28.4% to 22.4%. The researchers call it the “Google Maps effect.” But here’s the thing: we should be cautious as it’s only 19 doctors over three months. Still, the finding makes sense: If you practice with a tool, you get better at using the tool, not at working without it. Maybe the question isn’t whether solo skills decline, but whether human-AI teams outperform humans alone?</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Algorithmic Targeting: Fast, Cheap, and... Complicated</h3>
+</div></div>
+<p>In Togo, when COVID-19 hit and no social registry existed, <a href="https://www.nature.com/articles/s41586-022-04484-9" target="_blank" rel="noopener">machine learning trained on mobile phone data</a> helped identify the poorest households in weeks rather than months. The approach improved targeting precision by 42% compared to geographic methods alone. But here’s the nuance: the researchers found traditional registries still outperform phone-based targeting when time permits. Meanwhile, an <a href="https://www.oecd.org/en/publications/ai-and-the-future-of-social-protection-in-oecd-countries_7b245f7e-en.html" target="_blank" rel="noopener">OECD review</a> warns of algorithmic bias, lack of transparency, and the risk of reinforcing structural inequalities. Importantly, only 40% of citizens in OECD countries welcome AI-based benefit processing.</p>
+</div><div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Food For Thought</span>
+<h3 class="bit-title">Is AI Making Students Smarter—Or Just Making Them Look Smart?</h3>
+</div></div>
+<p>Students can ace every assignment and learn virtually nothing. A <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">Turkey study</a> gave students unrestricted AI access—performance dropped 17%. But a <a href="https://www.nature.com/articles/s41598-025-97652-6" target="_blank" rel="noopener">Harvard study</a> with a well-designed AI tutor saw students learn twice as much. Same technology, opposite results. As we highlight in a <a href="https://blogs.worldbank.org/en/education/is-ai-making-us-smarter-or-just-making-us-look-smart-" target="_blank" rel="noopener">recent World Bank blog</a>: memory is “the residue of thought.” If AI eliminates thinking, it eliminates learning.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-19">
+  <header class="edition-head">
+    <div class="edition-no"><span>#19</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #19 </span>
+      <h2 class="edition-title">Tests, tests, tests</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">Testing the Tech Gap we hardly talk about</h3>
+</div></div>
+<p>A new NBER paper <a href="https://www.nber.org/system/files/working_papers/w34730/w34730.pdf" target="_blank" rel="noopener">Technology and Economic Development</a> finds that less than 13% of development papers focus on technology, yet, countries lagging in telegram adoption in 1900 are still lagging today. It proposes an analytical framework for understanding how technology adoption can shape economic development. While developing countries can catch up, they typically do not close the tech gap as bad institutions, weak schools, and credit problems keep them behind. Technology isn&#x27;t everything but ignoring it means missing the full plot.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Testing our Species</h3>
+</div></div>
+<p>Anthropic CEO Dario Amodei&#x27;s essay <a href="https://www.darioamodei.com/essay/the-adolescence-of-technology" target="_blank" rel="noopener">The Adolescence of Technology</a> wrestles with the AI transition period where we gain transformative power of AI before developing the maturity to wield it safely. AI’s rapid scaling could reshape economic structures, state capacity, and global security far faster than existing institutions can adapt. The essay also turns to economic &amp; job disruption and subsequent inequality challenges. In the company’s blog series, you will also find an informative story on <a href="https://www.anthropic.com/engineering/AI-resistant-technical-evaluations" target="_blank" rel="noopener">tests for technical candidates</a> in Anthropic’s engineering team, wrestling with how to identify human candidates to work on problems that their coding model becomes increasingly better at solving.</p>
+</div><div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Food For Thought</span>
+<h3 class="bit-title">AI testing Humanity’s superpower and Health Care Opportunities</h3>
+</div></div>
+<p>Meanwhile at the WEF in Davos, Yuval Noah Harari explained how <a href="https://www.youtube.com/watch?v=VoRbPxyo2uU" target="_blank" rel="noopener">human’s superpower, words, may be taken</a> from migrants of a different species, AI. In a <a href="https://www.youtube.com/watch?v=rGAA59JTBtg" target="_blank" rel="noopener">fireside chat with Max Tegmark</a>, he warned from AI gaining legal personhood and highlighted how it should be regulated before it regulates us. Specifically for health, <a href="https://www.gatesnotes.com/expanding-access-to-health-care-through-ai" target="_blank" rel="noopener">Bill Gates unveiled their OpenAI collaboration</a> and partnership, a $50 million initiative to integrate AI technology into primary health care systems across sub-Saharan Africa. The partnership aims to equip 1,000 primary health care clinics with AI tools by 2028, starting in Rwanda. An upcoming opportunity for further lessons on digital health in our client countries.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-18">
+  <header class="edition-head">
+    <div class="edition-no"><span>#18</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #18 </span>
+      <h2 class="edition-title">AI for School &amp; Health + Vibecoding for Everyone</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">Education Among the Main Uses of AI in LMICs</h3>
+</div></div>
+<p><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2025/12/New-Future-Of-Work-Report-2025.pdf" target="_blank" rel="noopener">Microsoft</a> and <a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report" target="_blank" rel="noopener">Anthropic</a> have new studies on global AI use. Both highlight a striking finding: in lower income countries, a large share of LLM users ask questions related to school/coursework. In contrast, in high-income countries people use AI more for work or personal/leisure.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Can LLMs Improve Health Care in the Real World?</h3>
+</div></div>
+<p>AI is being used in <a href="https://nate-miller.beehiiv.com/p/link-fixed-global-mapping-of-ai-in-chw-programs" target="_blank" rel="noopener">at least 38 cases</a> in low-and-middle income countries to support community health workers. A <a href="https://www.nber.org/papers/w34660" target="_blank" rel="noopener">pathbreaking study</a> by World Bank colleague Anja Sautmann and co-authors tests whether a LLM in Nigeria helps them provide better care. They find the tool improved the quality of clinical notes and was valued by the workers. But measured quality of care, as assessed by on-site doctors, did not. We still have a lot to learn about how to make these tools effective in low-resource settings. [The study was presented at the <a href="https://www.worldbank.org/en/events/2025/09/29/ai-future-human-capital-global-south-george-washington-university-knowledge-symposium" target="_blank" rel="noopener">Knowledge Symposium on AI and Human Capital in the Global South</a>.]</p>
+</div><div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Food For Thought</span>
+<h3 class="bit-title">&quot;The Most Important Thing That Has Happened in AI Since ChatGPT”</h3>
+</div></div>
+<p>That’s what the the NY Times <a href="https://www.nytimes.com/2026/01/16/podcasts/jonathan-haidt-strikes-again-what-you-vibecoded-an-update-on-the-forkiverse.html" target="_blank" rel="noopener">tech podcast</a> calls Claude Code. Now anyone with basic computer skills and a $20/month subscription can create digital tools with zero coding experience. People have used Claude Code to create personal websites, to <a href="https://substack.com/home/post/p-183739194" target="_blank" rel="noopener">create a phonics app,</a> and to <a href="https://www.linkedin.com/posts/jukkasihvonen_academicresearch-claudecode-datascience-activity-7416403440261664768-w9VZ/" target="_blank" rel="noopener">write an entire political science paper.</a> Ethan Mollick has a short “Amateur’s Guide to Claude Code” at the <a href="https://www.oneusefulthing.org/p/claude-code-and-what-comes-next" target="_blank" rel="noopener">end of this post.</a></p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-17">
+  <header class="edition-head">
+    <div class="edition-no"><span>#17</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #17 </span>
+      <h2 class="edition-title">The AI Vending Machine, the Digitalist Papers, and Generation AI</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">A Snack-Sized Lesson in AI’s Limitations</h3>
+</div></div>
+<p>For a hilarious and profound reminder that AI models don’t actually “know” anything and thus can be deceived and manipulated, see <a href="https://www.wsj.com/tech/ai/anthropic-claude-ai-vending-machine-agent-b7e84e34?st=NFJF7k&amp;reflink=desktopwebshare_permalink" target="_blank" rel="noopener">this account</a> of what happened when an AI-power vending machine was introduced in the Wall Street Journal newsroom.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Policy Over Hype: Navigating the AI Surge</h3>
+</div></div>
+<p>Transformative AI is racing ahead, raising prosperity and risk. Volume 2 of <a href="https://www.digitalistpapers.com/volume2#theessays" target="_blank" rel="noopener">‘The Digitalist Papers’</a> is now out and maps the terrain: global governance, fair competition, worker safety nets, fiscal resilience, and education reform. Treat AI as a public good, experiment responsibly, and prepare people for new roles. Policy, not hype, will shape equitable outcomes.</p>
+</div><div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Food For Thought</span>
+<h3 class="bit-title">Generation AI: Your Child’s New Best Friend?</h3>
+</div></div>
+<p>AI is rapidly becoming a fixture even in children&#x27;s lives, a playmate at home and a personal tutor in class. While the possible benefits are luring, think tailored education and creative playtimes, it&#x27;s not all fun and games. The risks are looming large, ranging from over-reliance that dulls critical thinking to the hidden dangers of overly agreeable AI companions. Read <a href="https://www.economist.com/briefing/2025/12/04/at-home-and-at-school-ai-is-transforming-childhood" target="_blank" rel="noopener">this Economist article</a> for an overview.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-16">
+  <header class="edition-head">
+    <div class="edition-no"><span>#16</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #16 </span>
+      <h2 class="edition-title">AI Twists, Scaling Tests, and a Trap</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Food For Thought</span>
+<h3 class="bit-title">AI&#x27;s Job Application Paradox: When Everyone Sounds Great, Nobody Does</h3>
+</div></div>
+<p><a href="https://econpapers.repec.org/paper/arxpapers/2511.08785.htm" target="_blank" rel="noopener">New research reveals a troubling twist:</a> ChatGPT and similar tools have made crafting impressive job applications so effortless that employers can no longer distinguish top talent from average performers. The result? High-ability workers are hired 19% less often, while lower-skilled candidates secure 14% more jobs by competing on price alone. As cheap AI-generated applications flood the market, meritocracy erodes and businesses risk missing their best hires, hidden in a sea of polished, indistinguishable prose.</p>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">💡</span>
+<div class="bit-titles">
+<span class="bit-kind">Could This Work Here?</span>
+<h3 class="bit-title">Will that idea scale? Ask ChatGPT!</h3>
+</div></div>
+<p><a href="https://voices.uchicago.edu/jlist/" target="_blank" rel="noopener">John List,</a> author of The Voltage Effect, is now using generative AI to tackle the perennial challenge of scaling pilot programs. He and his co-authors put it to the test for early childhood education to <a href="https://www.nber.org/papers/w33924" target="_blank" rel="noopener">show how AI</a> to generate concrete scaling alternatives, with a <a href="https://s3.amazonaws.com/fieldexperiments-papers2/papers/00817.pdf" target="_blank" rel="noopener">short slide deck</a> offering example prompts and idea templates.</p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">Is AI making us mediocre?</h3>
+</div></div>
+<p><a href="http://www.jin-li.org/uploads/1/1/4/5/114595093/ai_and_motivation.pdf" target="_blank" rel="noopener">A recent study</a> points at a surprising trap: while GenAI boosts initial productivity, it kills motivation for excellence. Professional illustrators strategically traded quality for speed, settling for &quot;good enough&quot; as pushing further yielded only minimal gains. Faced with low returns, most illustrators shortened their work sessions, 77% stopped early, and a full 36% ended up with lower final quality even though AI helped them at the start. Should organizations redesign workflows and incentives to escape this apparent mediocrity trap?</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-15">
+  <header class="edition-head">
+    <div class="edition-no"><span>#15</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #15 </span>
+      <h2 class="edition-title">Evaluations, Toolboxes, Innovation</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">Government-led initiatives and approaches for AI deployment.</h3>
+</div></div>
+<p><a href="https://www.jmir.org/2025/1/e71591" target="_blank" rel="noopener">Asia’s experience with cross border adoption of AI tools in health</a> reveals that AI tools developed in other countries often perform poorly on local populations. LMICs face barriers like poor infrastructure and weak governance, while imported AI tools often fail. Governance frameworks, data standards, and legal protections can facilitate AI adoption, yet most LMICs lack these prerequisites. In a government-led approach, <a href="https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2025/singapore-launches-new-tools-to-help-businesses-protect-data-and-deploy-ai-in-a-trusted-ecosystem" target="_blank" rel="noopener">Singapore announced three initiatives</a> to create a environment for AI deployment and data protection such as the <a href="https://aiverifyfoundation.sg/ai-assurance/" target="_blank" rel="noopener">Global AI Assurance Sandbox</a> which includes testing for risks and access to specialists.</p>
+</div><div class="bit bit--evals">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Evaluations ↔ AI</span>
+<h3 class="bit-title">OpenAI’s GDPval Evaluating performance on “Real-World” Professional Tasks</h3>
+</div></div>
+<p>OpenAI’s <a href="https://cdn.openai.com/pdf/d5eb7428-c4e9-4a33-bd86-86dd4bcf12ce/GDPval.pdf" target="_blank" rel="noopener">GDPval</a>, an evaluation framework designed to measure how LLMs perform on tasks across 44 occupations spanning 9 major industry sectors. This paper looked at task performance rather than complete job replacement, covering deliverables ranging from legal briefs and engineering blueprints to presentation decks and spreadsheets. Note however, that these tasks don&#x27;t capture the human oversight and iteration required in real workplace settings.</p>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">💡</span>
+<div class="bit-titles">
+<span class="bit-kind">Could This Work Here?</span>
+<h3 class="bit-title">Which innovations can guide the World Bank in AI services for human capital?</h3>
+</div></div>
+<p>Vice President of Digital Transformation Sangbu Kim launched the <a href="https://www.worldbank.org/en/events/2025/11/04/global-dpi-summit-2025" target="_blank" rel="noopener">AI-Powered Innovation for Services Program</a> at the Global DPI Summit this November to help foster AI innovation ecosystems in emerging markets, starting in Africa. This initiative will connect local innovators with partners, compute resources, localized data, and funding to scale impactful solutions across key sectors like energy, health, education, manufacturing, and agriculture. The goal is to catalyze innovation that strengthens Digital Public Infrastructure and improves service delivery for millions of people.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-14">
+  <header class="edition-head">
+    <div class="edition-no"><span>#14</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #14 </span>
+      <h2 class="edition-title">AI &amp; Human Development: AI &amp; Jobs, use of Resources, and Innovation</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">The Gen Z Paradox: Why Using AI Isn&#x27;t Enough</h3>
+</div></div>
+<p>Gen Z&#x27;s job confidence has crashed to +15 while Millennials sit at +32, <a href="https://www.linkedin.com/posts/linkedin-news_whos-struggling-most-with-their-employment-activity-7323713456933605377-lPGt" target="_blank" rel="noopener">the steepest generational divide in decades.</a> Why they&#x27;re right to worry: <a href="https://www.ft.com/content/471b5eba-2a71-4650-a019-e8d4065b78a0" target="_blank" rel="noopener">FT analysis shows jobs survive AI when they require &quot;messy&quot; human collaboration and judgment</a>, the very cognitive work that gets bypassed when students use AI as a shortcut. Research confirms the pattern: students using unrestricted AI produced better-looking assignments <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4895486" target="_blank" rel="noopener">but learned 17% less than peers who worked without it</a>. If education optimizes for AI-compatible performance rather than the cognitive skills that make humans irreplaceable, we&#x27;re training students to compete against machines instead of complementing them.</p>
+<figure class="bit-figure"><a href="assets/img/p18_292.png" target="_blank" rel="noopener"><img src="assets/img/p18_292.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">💡</span>
+<div class="bit-titles">
+<span class="bit-kind">Could This Work Here?</span>
+<h3 class="bit-title">Can AI Help Us Better Use Scarce Resources?</h3>
+</div></div>
+<p>There is a lot of discussion of AI depleting our resources (<a href="https://dl.acm.org/doi/10.1145/3724499" target="_blank" rel="noopener">water,</a> <a href="https://escholarship.org/uc/item/32d6m0d1" target="_blank" rel="noopener">energy I,</a> <a href="https://aclanthology.org/P19-1355.pdf" target="_blank" rel="noopener">energy II)</a> but AI may also help us use our resources more efficiently. Two recent studies show promise:</p>
+<ul class="bit-list">
+<li>Procurement: <a href="https://www.sciencedirect.com/science/article/pii/S1478409225000214" target="_blank" rel="noopener">ChatGPT-based negotiation bots</a> secured better prices and faster agreements than professional human negotiators in lab experiments.</li>
+<li>Hospital operations: <a href="https://medinform.jmir.org/2025/1/e70857" target="_blank" rel="noopener">A machine learning system</a> for scheduling operating rooms reduced weekly overtime by 300-500 minutes in simulations using real hospital data.</li>
+</ul>
+</div><div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🎯</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">WBG Innovation Award Recognizes AI Innovation in Human Development</h3>
+</div></div>
+<p>The <a href="https://t.newsletterint.worldbank.org/r/?id=h2a382ced%2Ceeda111%2Cef08771" target="_blank" rel="noopener">first cohort of the WBG Innovation Award</a> include “From Learning to Earning” <a href="https://t.newsletterint.worldbank.org/r/?id=h2a22a137%2Ceed910a%2Cef04e65" target="_blank" rel="noopener">using AI tutors and career coaches to guide youth from education to employment</a>. The award recognizes early-stage innovations that break with business as usual and can have transformational impact on development outcomes (see other winners <a href="https://t.newsletterint.worldbank.org/r/?id=h2a382ced%2Ceeda111%2Cef08775" target="_blank" rel="noopener">here</a>).</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-13">
+  <header class="edition-head">
+    <div class="edition-no"><span>#13</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #13 </span>
+      <h2 class="edition-title">The Global South, Gender, and Jobs</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Tough Question</span>
+<h3 class="bit-title">Can AI make the poor world richer?</h3>
+</div></div>
+<p>That’s the question asked by <a href="https://www.economist.com/finance-and-economics/2025/10/23/can-ai-make-the-poor-world-richer" target="_blank" rel="noopener">the Economist</a>, which notes some early studies which hint at the promise of AI to boost human capital, including <a href="https://cdn.openai.com/pdf/a794887b-5a77-4207-bb62-e52c900463f1/penda_paper.pdf" target="_blank" rel="noopener">the Penda Health experiment in Nairobi</a> and <a href="https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099548105192529324" target="_blank" rel="noopener">a World Bank AI tutor study in Nigeria,</a> both of which were featured at our <a href="https://www.worldbank.org/en/events/2025/09/29/ai-future-human-capital-global-south-george-washington-university-knowledge-symposium" target="_blank" rel="noopener">AI &amp; the Future of Human Capital in the Global South Knowledge Symposium.</a> The article also discusses three challenges for AI adoption: connectivity, skills, and institutional capacity.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">What is gender bias in AI, and why should we worry?</h3>
+</div></div>
+<p>The World Bank’s Jose Cuesta breaks this down in a <a href="https://www.tandfonline.com/doi/full/10.1080/17487870.2025.2579039" target="_blank" rel="noopener">just-published article</a> with an input-output framework where he shows how AI serves as a mediating technology between biased inputs and societal predictions which lead to gender biases emerging in AI systems. He considers why AI can exhibit such bias, its consequences, and both technical and policy solutions.</p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">To imagine what AI will mean for the future, start with your own job</h3>
+</div></div>
+<p>This <a href="https://www.youtube.com/watch?v=McYBgZrORi4&amp;t=3227s" target="_blank" rel="noopener">stimulating and wide-ranging panel discussion</a> featured leading thinkers on AI and the Future of Work: 3 economists—Daron Acemoglu, Paul Krugman, and Danielle Li—along with sociologist Zeynep Tufekci. Prof. Li asked us to think about what AI could mean for labor by reflecting on what our own jobs would look like if some of its tasks were done by AI. She asks “Would you enjoy that (new) job? And would you be any good at that job?”</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-12">
+  <header class="edition-head">
+    <div class="edition-no"><span>#12</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #12 </span>
+      <h2 class="edition-title">Leapfrogging Potential through AI Skills and Technology Adoption</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--other">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">AI Potential In Developing Countries</span>
+<h3 class="bit-title">Investing in people is key</h3>
+</div></div>
+<p>Google and PwC argue that AI can be a <a href="https://www.pwc.com/gx/en/ai-services/ai-works-for-governments.pdf" target="_blank" rel="noopener">triple-win for developing countries’ governments</a> by gaining fiscal strength, improving public services, and increasing economic growth. Their report calls for investments in people for an AI-ready workforce as an essential pillar and offers a <a href="https://www.pwc.com/gx/en/ai-services/ai-works-for-governments.pdf#page=30" target="_blank" rel="noopener">framework for gaining AI fluency</a> in developing countries. To walk the talk, Google this week launched a <a href="https://blog.google/outreach-initiatives/education/google-skills/" target="_blank" rel="noopener">skills platform for AI</a> that you can access <a href="https://www.skills.google/" target="_blank" rel="noopener">here.</a></p>
+</div><div class="bit bit--evals">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Evaluations ↔ AI</span>
+<h3 class="bit-title">We can evaluate AI but can AI also help with evaluations?</h3>
+</div></div>
+<p>As AI transforms the development discourse, <a href="https://www.cgdev.org/event/evaluating-ai-whats-new-and-why-development-sector-should-care" target="_blank" rel="noopener">this recent CGD event</a> highlighted that for evaluating its impact on the ground, we need to go beyond old-school methods. From chatbots to health assistants, we need to check not just outcomes, but how AI tools behave, engage users, and adapt over time. Smarter evaluations help us spot risks, boost benefits, and avoid being dazzled by hype. Apart from us evaluating AI, can AI also help our evaluations? Last week, the World Bank’s <a href="https://www.worldbank.org/en/events/2025/10/17/science-ai-for-development-impact#tabs-25f8b57be3-item-b14a5eb924-tab" target="_blank" rel="noopener">impactAI was launched.</a> Access it <a href="https://impactai.worldbank.org/" target="_blank" rel="noopener">here</a> and find out if the specialized research assistant really transforms how you discover, compare, and act on evidence.</p>
+</div><div class="bit bit--other">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">✨</span>
+<div class="bit-titles">
+<span class="bit-kind">Prize For Work On Technology Adoption &amp; Economic Growth</span>
+<h3 class="bit-title">New technology can drive sustained growth but people’s adoption is key</h3>
+</div></div>
+<p>Joel Mokyr, Philippe Aghion, and Peter Howitt received <a href="https://www.nobelprize.org/prizes/economic-sciences/2025/press-release/" target="_blank" rel="noopener">this year’s Prize in Economic Sciences in Memory of Alfred Nobel</a> as they show “that economic growth cannot be taken for granted. We must uphold the mechanisms that underly creative destruction, so that we do not fall back into stagnation”. Why does this matter for AI &amp; Human Capital? Because new ideas need people that put them to economic use, as the <a href="https://www.nobelprize.org/uploads/2025/10/advanced-economicsciencesprize2025.pdf" target="_blank" rel="noopener">Scientific Background paper</a> of the Prize put it explicitly mentioning AI as a new advanced technology.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-11">
+  <header class="edition-head">
+    <div class="edition-no"><span>#11</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #11 </span>
+      <h2 class="edition-title">AI &amp; Human Development: Plot Twist Edition</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">The &quot;Digital Divide&quot; Just Called. It Wants Its Narrative Back.</h3>
+</div></div>
+<p>Middle-income countries are crushing it on AI adoption. Over 60% of teachers in Vietnam and Uzbekistan are using AI in classrooms. France? 14%. Japan? 17% (<a href="https://www.oecd.org/en/publications/results-from-talis-2024_90df6235-en.html" target="_blank" rel="noopener">OECD TALIS 2024)</a></p>
+<figure class="bit-figure"><a href="assets/img/p21_343.png" target="_blank" rel="noopener"><img src="assets/img/p21_343.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+<p>Plot twist: Access does not mean effective use. High adoption rates mean nothing if we don&#x27;t know whether AI actually improves teaching and learning.</p>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">💡</span>
+<div class="bit-titles">
+<span class="bit-kind">Could This Work Here?</span>
+<h3 class="bit-title">Barbara Oakley&#x27;s Brain Boot Camp: Stop Letting AI Think For You</h3>
+</div></div>
+<p>Barbara Oakley—neuroscientist, learning guru, author of Learning How to Learn —just launched <a href="https://www.coursera.org/specializations/critical-thinking" target="_blank" rel="noopener">a course on using AI to build better thinking skills,</a> not bypass them (see her slides <a href="https://www.dropbox.com/scl/fi/hykim1ibst4kkv5kunoi1/50_minutes_ResearchEd_Oct_11_2025.pptx?rlkey=1jdv9ied03jtdto38y5fbd82d&amp;dl=0" target="_blank" rel="noopener">here).</a> The method: Don&#x27;t ask AI for answers. Ask it to make you think harder. Use prompts that force synthesis, translation, and perspective-shifting. Turn AI into a sparring partner, not a shortcut machine. Why it matters: The real skill isn&#x27;t prompt engineering—it&#x27;s knowing when not to outsource your brain.</p>
+<figure class="bit-figure"><a href="assets/img/p22_354.png" target="_blank" rel="noopener"><img src="assets/img/p22_354.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🛠</span>
+<div class="bit-titles">
+<span class="bit-kind">Quick Win</span>
+<h3 class="bit-title">El Director Libre: When AI Amplifies Expertise Instead of Replacing It</h3>
+</div></div>
+<p>Here&#x27;s what effective AI use actually looks like: <a href="https://documents1.worldbank.org/curated/en/099731109172514920/pdf/IDU-86373363-2741-4f78-a1cb-be22662e4459.pdf" target="_blank" rel="noopener">El Director Libre</a> —a new book that explains the method co-created by 100+ principals across 8 LAC countries—using AI to enhance school leaders&#x27; instructional expertise, not replace their judgment.</p>
+<figure class="bit-figure"><a href="assets/img/p22_355.png" target="_blank" rel="noopener"><img src="assets/img/p22_355.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+<p>The shift: Principals spending 76% of their time on paperwork → spending that time on what only humans can do: analyzing data, coaching teachers, leading learning.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-10">
+  <header class="edition-head">
+    <div class="edition-no"><span>#10</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #10 </span>
+      <h2 class="edition-title">KNOWLEDGE SYMPOSIUM &amp; KNOWLEDGE BITS</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--other">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">AI &amp; The Future Of Human Capital Knowledge Symposium</span>
+<h3 class="bit-title">Can we use AI to unlock Human Capital in LMICs?</h3>
+</div></div>
+<p>The inaugural “AI &amp; the Future of Human Capital in the Global South” symposium, co-hosted by the World Bank and George Washington University last week, brought together a mix of experts to tackle one big question: how can artificial intelligence help solve human development challenges in low- and middle-income countries? The event buzzed with ideas on using AI to personalize education, improve healthcare delivery, and make social protection smarter and more inclusive. But it was not all tech optimism: participants dug into the tough realities of scaling successful pilots, building local talent, and ensuring ethical, context-sensitive AI adoption. The panels and poster sessions highlighted both the promise and the pitfalls, from fragmented efforts and missing roadmaps to the need for robust governance, infrastructure, and equitable access. Curious to learn more about the event? Click <a href="https://www.worldbank.org/en/events/2025/09/29/ai-future-human-capital-global-south-george-washington-university-knowledge-symposium#1" target="_blank" rel="noopener">here for the symposium’s presentations.</a></p>
+</div><div class="bit bit--other">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">The State Of AI In Africa</span>
+<h3 class="bit-title">How to accelerate equitable adoption of AI innovations?</h3>
+</div></div>
+<p><a href="https://cipit.strathmore.edu/the-state-of-ai-in-africa-report/" target="_blank" rel="noopener">The State of AI in Africa 2025: African-Led Assessment of Continental Progress</a> led by African researchers at Strathmore University in Kenya a few months ago, shows Nigeria, Ghana, South Africa, and Kenya in the lead for continental AI adoption. These countries anchor AI within national digital strategies, strengthen local innovation ecosystems, and invest in foundational infrastructure such as data centers and broadband connectivity. The authors’ recommendations include the integration of AI into broader development planning, open African datasets to reduce dependence on data from the Global North, and scaling up capacity building and inclusive AI education.</p>
+</div><div class="bit bit--other">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">✨</span>
+<div class="bit-titles">
+<span class="bit-kind">Responsible AI Frameworks For Healthcare</span>
+<h3 class="bit-title">How to address bias created by large language models?</h3>
+</div></div>
+<p>Two recent papers wrestle with responsibility frameworks for AI in healthcare. One, a case study for Nepal and Ghana, surveyed health practitioners, policymakers, and AI developers to draft a <a href="https://arxiv.org/pdf/2508.12389" target="_blank" rel="noopener">Responsible AI Framework for Healthcare</a> in Low Resource Countries. Two, a study on Redefining Bias Audits for Generative AI in Health Care proposes a tiered framework of accountability across actors to address the nuanced types of possible bias in healthcare applications. Both contributions could be useful for developing locally adapted bias evaluation protocols that account for specific linguistic diversity, cultural contexts, delivery, and governance models.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-9">
+  <header class="edition-head">
+    <div class="edition-no"><span>#9</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #9 </span>
+      <h2 class="edition-title">On AI’s Promise to Increase Productivity</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">A RESEARCH AGENDA FOR THE ECONOMICS OF TRANSFORMATIVE AI</h3>
+</div></div>
+<p>Stanford’s Erik Brynjolfsson and co-authors lay out <a href="https://www.nber.org/system/files/working_papers/w34256/w34256.pdf#page=3.09" target="_blank" rel="noopener">nine Grand Challenges</a> for policymakers as AI accelerates from task-automation to truly transformative systems. They warn that while AI could multiply growth rates several-fold, without new labor laws, safety nets, and global governance frameworks, it risks fueling inequality, concentration of power, and instability.</p>
+</div><div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">From Promise to Productivity: Making Digital Work for People and Jobs</h3>
+</div></div>
+<p>A new <a href="https://blogs.worldbank.org/en/investinpeople/turning-digital-potential-into-progress-for-people" target="_blank" rel="noopener">blog</a> highlights a Human Capital Project <a href="https://openknowledge.worldbank.org/entities/publication/fbf8b23f-b959-476e-bc51-10a0df1813da" target="_blank" rel="noopener">policy note on how to realize the promise of digital technology for human development</a>. The note identifies 4 priorities: (1) expanding digital access and skills, (2) building integrated digital infrastructure, (3) forging strong public-private partnerships, and (4) protecting vulnerable groups. While we all want to go straight for the most innovative and cutting-edge, this is a good reminder to the need to invest in the building blocks of robust systems.</p>
+</div><div class="bit bit--field">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🌍</span>
+<div class="bit-titles">
+<span class="bit-kind">From The Field</span>
+<h3 class="bit-title">Using AI to monitor indoor temperature in African classrooms</h3>
+</div></div>
+<p>While we tend to think of AI for learning as something to be used by teachers or students, <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/ejed.70000" target="_blank" rel="noopener">recent studies</a> are also thinking about its use for better learning environments -literally- think classroom spaces for better learning. The association between heat and learning, for example, has been well documented for the <a href="https://www.aeaweb.org/articles?id=10.1257%2Fpol.20180612&amp;itid=lk_inline_enhanced-template" target="_blank" rel="noopener">US</a>, and researchers are now piloting <a href="https://arxiv.org/pdf/2508.20260" target="_blank" rel="noopener">a temperature estimator</a> powered by AI across classrooms and homes in Tanzania, Nigeria and the Gambia. Imagine if we could predict how hot learning spaces will get and then design adequate climate control systems that keep classrooms conducive to learning!</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-8">
+  <header class="edition-head">
+    <div class="edition-no"><span>#8</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #8 </span>
+      <h2 class="edition-title">On AI Use Today and Tomorrow in LMICS + People Training Week</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Reflect On This</span>
+<h3 class="bit-title">AI Takeaways from People Training Week</h3>
+</div></div>
+<p>What was your main highlight from <a href="https://web.cvent.com/event/72375d68-fa53-44f2-9623-81609885b14b/summary" target="_blank" rel="noopener">People Training Week</a>? From the AI &amp; HC perspective, we took a lot from the “HC, the Digital Economy, &amp; Jobs” parallel session. We learned how countries need to build strong Digital Public Infrastructure (DPI): think digital IDs, payments, and secure data sharing. DPI speeds service delivery, links health, education, and social protection, and can be built to keep people at the center. The “Great Debate: Human vs. AI” by our Education colleagues provided food for thought and one key takeaway: we need a profoundly human-centered approach to the use of AI.</p>
+</div><div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">Global Call for AI Red Lines launched at UNGA</h3>
+</div></div>
+<p>“For thousands of years, humans have learned — sometimes the hard way — that powerful technologies can have dangerous as well as beneficial consequences,” says Yuval Noah Harari, one of the call’s many signatories. He adds, “Humans must agree on clear red lines for AI before the technology reshapes society beyond our understanding and destroys the foundations of our humanity.” <a href="https://red-lines.ai/" target="_blank" rel="noopener">Click here</a> for more on the call. Not convinced? Then take a look at <a href="https://ifanyonebuildsit.com/" target="_blank" rel="noopener">this new book</a> or listen to <a href="https://www.nytimes.com/2025/09/16/podcasts/the-daily/chatgpt-ai-delusions.html" target="_blank" rel="noopener">the Daily podcast</a> about being trapped in a ChatGPT spiral.</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Where do People use AI?</h3>
+</div></div>
+<p>Anthropic’s <a href="https://www.anthropic.com/research/anthropic-economic-index-september-2025-report" target="_blank" rel="noopener">Economic Index report</a> came out last week and shows that Claude AI usage at the country level is <a href="https://assets.anthropic.com/m/218c82b858610fac/original/Economic-Index.pdf#page=17" target="_blank" rel="noopener">highly correlated with GDP per capita</a> (see below). A separate new paper from “<a href="https://www.nber.org/system/files/working_papers/w34255/w34255.pdf" target="_blank" rel="noopener">How People Use ChatGPT</a>” confirms that while ChatGPT usage rates have grown rapidly around the world, they <a href="https://www.nber.org/system/files/working_papers/w34255/w34255.pdf#page=30" target="_blank" rel="noopener">remain very low in the poorest 30 percent of countries.</a></p>
+<figure class="bit-figure"><a href="assets/img/p26_408.png" target="_blank" rel="noopener"><img src="assets/img/p26_408.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-7">
+  <header class="edition-head">
+    <div class="edition-no"><span>#7</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #7 </span>
+      <h2 class="edition-title">Mirage, Momentum, &amp; Moving Us Forward</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">A hot AI summer is fading--was it just a mirage?</h3>
+</div></div>
+<p>Critics warn of AI <a href="https://www.goodreads.com/en/book/show/210319458-ai-snake-oil" target="_blank" rel="noopener">snake oil</a> and scholars dismantle myths of an unstoppable revolution <a href="https://www.goodreads.com/book/show/217432753-the-ai-con" target="_blank" rel="noopener">(The AI Con;</a> <a href="https://www.wheresyoured.at/the-haters-gui" target="_blank" rel="noopener">The Hater’s Guide</a>). Some even ask “<a href="https://www.newyorker.com/culture/open-questions/what-if-ai-doesnt-get-much-better-than-this" target="_blank" rel="noopener">what if AI never gets much better?</a>” For health, education, social protection &amp; labor applications in low- and middle-income countries, the message is clear: experiment &amp; evaluate, but invest cautiously and prioritize human capital.</p>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">💡</span>
+<div class="bit-titles">
+<span class="bit-kind">Quick Win: Take Our Training</span>
+<h3 class="bit-title">From Mirage to Momentum for Human Capital</h3>
+</div></div>
+<p>As this <a href="https://www.newyorker.com/news/the-financial-page/the-ai-profits-drought-and-the-lessons-of-history" target="_blank" rel="noopener">recent review of AI adoption and impact</a> points out, history teaches that even game-changing technologies need time, skills, and infrastructure before they deliver broad gains. That’s why the <a href="https://web.cvent.com/event/72375d68-fa53-44f2-9623-81609885b14b/summary" target="_blank" rel="noopener">People Training Week</a> session: “HC, the Digital Economy, &amp; Jobs: How to Build the Digital Foundations for People and Jobs” on Tuesday, Sept. 9 at 2pm will explore digital public infrastructure as the starting point for successful applications in health, education, and social protection. For those who cannot join, take a look at our recent training event material for <a href="https://worldbankgroup.sharepoint.com/sites/HumanCapital/SitePages/PublishingPages/DRIVE%20for%20People-%20Un-1753274286430.aspx" target="_blank" rel="noopener">Unlocking the Potential of AI for People.</a></p>
+</div><div class="bit bit--field">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🌍</span>
+<div class="bit-titles">
+<span class="bit-kind">From The Field</span>
+<h3 class="bit-title">Moving forward with guidance and rules</h3>
+</div></div>
+<p>To move us forward, game-changing technologies also need guidance and rules. As students flock to class, UNESCO reported during its <a href="https://www.unesco.org/en/weeks/digital-learning" target="_blank" rel="noopener">Digital Learning Week</a> that two-thirds of universities have or are drafting AI use guidance, raising the bar for governance and skill. Also, the EU moved ahead over the summer and <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">implemented key rules of its AI Act</a>. While the act remains controversial, it is <a href="https://www.chathamhouse.org/2025/08/eus-new-ai-code-practice-has-its-critics-will-be-valuable-global-governance" target="_blank" rel="noopener">likely to impact AI use in low- and middle-income countries,</a> too.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="summer-special">
+  <header class="edition-head">
+    <div class="edition-no"><span>☀️</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Summer Special Edition </span>
+      <h2 class="edition-title">Can Human Capital Speed Up AI Adoption?</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Tough Question</span>
+<h3 class="bit-title">Is AI “Normal” Technology or Something Vastly Different?</h3>
+</div></div>
+<p>This <a href="https://knightcolumbia.org/content/ai-as-normal-technology" target="_blank" rel="noopener">essay</a> makes the case that AI is “normal” technology which will take some time to have impact. Arvind Narayanan, one of the authors, will present the paper on Tuesday, July 22 at a session of the <a href="https://www.worldbank.org/en/events/2025/07/22/abcde-2025#tabs-5f4d354e72-item-eff76125d8-tab" target="_blank" rel="noopener">ABCDE Conference</a> at the World Bank. A New Yorker <a href="https://www.newyorker.com/culture/open-questions/two-paths-for-ai" target="_blank" rel="noopener">article</a> contrasts that view with <a href="https://ai-2027.com/" target="_blank" rel="noopener">AI 2027</a> which claims that “the impact of superhuman AI over the next decade will be enormous, exceeding that of the Industrial Revolution.”</p>
+</div><div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">The Role of Human Capital in AI Diffusion</h3>
+</div></div>
+<p>The “normal” paper draws from the recent book <a href="https://press.princeton.edu/books/paperback/9780691260341/technology-and-the-rise-of-great-powers?srsltid=AfmBOorCHDOAwt2-VN0m14uJs587JR4vG65V0LmF4MZkm0ytzuw4oclR" target="_blank" rel="noopener">Technology and the Rise of Great Powers: How Diffusion Shapes Economic Competition</a> by Jeffrey Ding. He argues that human capital is the linchpin of a country’s ability to diffuse and benefit form General Purpose Technologies (GPT) like AI. Thus, the countries that jump ahead using AI will be those that invest in their “GPT skill infrastructure”--education and training systems, particularly in engineering.</p>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🛠</span>
+<div class="bit-titles">
+<span class="bit-kind">Quick Win</span>
+<h3 class="bit-title">AI for People Training: July 16 and 17</h3>
+</div></div>
+<p>We are still accepting last-minute registrations for the AI for People training session taking place Wednesday and Thursday this week. People VP Mamta Murthi and Digital VP Sangbu Kim will open the event. See information below with a registration button at the end.</p>
+<figure class="bit-figure"><a href="assets/img/p29_441.png" target="_blank" rel="noopener"><img src="assets/img/p29_441.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+<figure class="bit-figure"><a href="assets/img/p29_442.png" target="_blank" rel="noopener"><img src="assets/img/p29_442.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+<p>In-person attendance will be capped at 60 participants.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-6">
+  <header class="edition-head">
+    <div class="edition-no"><span>#6</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #6 </span>
+      <h2 class="edition-title">AI &amp; Policy Design: Nudges, Targeting, and Economic Insight</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🔁</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">Who Benefits Most? AI Can Help Us Find Out</h3>
+</div></div>
+<p>Machine learning can help identify who will benefit most from a program. For example, <a href="https://www.sciencedirect.com/science/article/pii/S0304407624002963" target="_blank" rel="noopener">Athey et al. (2025)</a> used AI to target financial aid nudges to students most likely to respond—boosting impact without increasing cost.</p>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🛠</span>
+<div class="bit-titles">
+<span class="bit-kind">Quick Win</span>
+<h3 class="bit-title">A Policy Tuner, Powered by Prompts</h3>
+</div></div>
+<p>A new <a href="https://arxiv.org/pdf/2402.14807#page=1.33" target="_blank" rel="noopener">Decision-Language Model (DLM)</a> uses LLMs to help policymakers use limited resources most effectively. In a simulated maternal health program in India, researchers dynamically shifted who received health worker calls, based on priorities like reaching low-income and underserved mothers. Why it matters: AI tools are showing real-world success in allocating scarce public health resources efficiently—from optimizing outreach for maternal care to disease monitoring (<a href="https://dl.acm.org/doi/abs/10.1287/opre.2018.1812" target="_blank" rel="noopener">1,</a> <a href="https://arxiv.org/abs/2103.09052" target="_blank" rel="noopener">2,</a> <a href="https://pubsonline.informs.org/doi/abs/10.1287/opre.2013.1214" target="_blank" rel="noopener">3,</a> <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/aaai.12126" target="_blank" rel="noopener">4)</a></p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Policy Design Just Got More Predictive—and More Practical</h3>
+</div></div>
+<p><a href="https://www.nber.org/papers/w32125" target="_blank" rel="noopener">Ludwig et al. (2024)</a> show that simple, off-the-shelf algorithms applied to real-world programs—like pre-trial release and patient test referrals — can yield increased social welfare while and reduce income losses for policy makers. And <a href="https://arxiv.org/abs/2411.08563" target="_blank" rel="noopener">Kaiser et al. (2024)</a> finds that fine-tuned LLMs can accurately predict the direction of outcomes in 80% of empirical studies on dietary interventions — like food choices, sales, or waste.</p>
+<p>With the help of LLMs, could you test fewer ideas and use those insights to drive smarter policymaking?</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-5">
+  <header class="edition-head">
+    <div class="edition-no"><span>#5</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #5 </span>
+      <h2 class="edition-title">Mind, Money, and our Mission</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Mindless Automation or Mindful Assistance? Navigating the Risks and Rewards of AI.</h3>
+</div></div>
+<p>An <a href="https://arxiv.org/pdf/2506.08872v1" target="_blank" rel="noopener">MIT-led trial looked into the brain activity of 54 students</a> assigned to write an essay. It found that those who let GPT-4o compose their essays from the start showed the weakest neural engagement compared to those that used a standard search engine without AI as help, or those that used only their brains. Meanwhile, with <a href="https://www.turing.ac.uk/sites/default/files/2025-06/understanding_the_impacts_of_generative_ai_use_on_children_-_wp1_report.pdf" target="_blank" rel="noopener">55% of UK households already dabbling in generative AI</a>, the Alan Turing Institute urges <a href="https://www.turing.ac.uk/sites/default/files/2025-05/understanding_the_impacts_of_generative_ai_use_on_children_-_recommendations.pdf" target="_blank" rel="noopener">robust AI-literacy programs for children</a> and guidance for parents to mitigate the risks of generative AI and make AI a tool that benefits young people.</p>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">💡</span>
+<div class="bit-titles">
+<span class="bit-kind">Could This Work Here?</span>
+<h3 class="bit-title">Can AI tackle development challenges? A new accelerator funds possible answers.</h3>
+</div></div>
+<p>The Center for Global Development, the Agency Fund, and OpenAI launched the <a href="https://agencyfund.notion.site/ai-for-global-development" target="_blank" rel="noopener">AI for Global Development Accelerator</a>, supporting seven nonprofits with cash, guidance, and engineers to turn frontier AI into field results. Awardees address development challenges in fields like <a href="https://agencyfund.notion.site/Noora-Health-1506311d558d80558abbefba630f9987" target="_blank" rel="noopener">health,</a> <a href="https://agencyfund.notion.site/Rocket-Learning-1506311d558d80a2a4d1c1e3ae1ec7c6#1576311d558d809d894fe4b5120e341d" target="_blank" rel="noopener">education,</a> or <a href="https://agencyfund.notion.site/Digital-Green-1506311d558d80ff8265d144f2b09c13" target="_blank" rel="noopener">farming.</a></p>
+</div><div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">AI and Development Economics. Don’t lose track!</h3>
+</div></div>
+<p>To not lose the overview, VoxDev compiled useful <a href="https://voxdev.org/topic/ai-and-development-economics-early-evidence-and-how-keep" target="_blank" rel="noopener">resources on AI and Development Economics</a> including early evidence on AI’s potential impacts in low- and middle-income countries. The curated page bundles studies, podcasts, and policy primers, yet stresses that evidence is still thin. It could be your launchpad into the AI &amp; Human Capital space.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-4">
+  <header class="edition-head">
+    <div class="edition-no"><span>#4</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #4 </span>
+      <h2 class="edition-title">Scourge of AI, Sovereignty, and the Search for Solutions in Healthcare</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Tough Question</span>
+<h3 class="bit-title">Will there be an AI scourge? Probably not if we invest in people.</h3>
+</div></div>
+<p>Amazon’s CEO <a href="https://techcrunch.com/2025/06/17/amazon-expects-to-reduce-corporate-jobs-due-to-ai/" target="_blank" rel="noopener">recently predicted that AI will reduce the need</a> for jobs in areas like customer service and coding. While such news fuel fears of the AI future, a counter movement gains momentum: companies and governments are increasingly investing in human capital to adapt to AI. From <a href="https://www.businessinsider.com/salesforce-internal-ai-career-coaches-upskill-employees-2025-5" target="_blank" rel="noopener">AI-driven career coaching</a> at Salesforce to <a href="https://www.theguardian.com/technology/2025/jun/14/workers-in-uk-need-to-embrace-ai-or-risk-being-left-behind-minister-says" target="_blank" rel="noopener">national training campaigns in the UK</a> aimed at reskilling millions, the focus is shifting toward preparing workers instead of replacing them.</p>
+</div><div class="bit bit--win">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">💡</span>
+<div class="bit-titles">
+<span class="bit-kind">Could This Work Here?</span>
+<h3 class="bit-title">“Sovereign AI” emerging for L/MICs. Can it serve people better?</h3>
+</div></div>
+<p>A <a href="https://www.youtube.com/watch?v=Vw0XjhfAWis" target="_blank" rel="noopener">recent Andreessen Horowitz interview</a> highlights how countries are building AI systems aligned with national values—a trend echoed in <a href="https://www.ddg.fr/actualite/the-african-declaration-on-artificial-intelligence-a-historic-milestone-for-continental-sovereignty-and-innovation" target="_blank" rel="noopener">regional dialogues like the Global AI Summit in Africa.</a> For Latin America, Latam-GTP is being developed as a regional sovereign AI effort to <a href="https://www.reuters.com/world/americas/latin-american-countries-launch-own-ai-model-september-2025-06-17/" target="_blank" rel="noopener">advance AI accessibility.</a> Can regional “Sovereign AI” really increase uptake and serve citizens better in hospitals, schools, and beyond?</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">Healthcare AI: Speculation or Solution? Evidence is only slowly building up for Africa.</h3>
+</div></div>
+<p>AI is knocking on the clinic door, with high stakes and hopes for solutions. <a href="https://med.stanford.edu/healthcare-ai/projects.html" target="_blank" rel="noopener">Stanford is spearheading over 50 projects,</a> with pragmatic tools like <a href="https://www.healthcareitnews.com/news/new-chatehr-tool-enables-clinical-conversation-stanford" target="_blank" rel="noopener">ChatEHR</a> in an initial pilot test while others remain under the impact microscope. Meanwhile, in Kenya <a href="https://www.path.org/our-impact/media-center/path-launches-artifical-intelligence-clinical-trial/" target="_blank" rel="noopener">Penda Health’s clinical AI</a> is now being evaluated at scale. It could be one of the first randomized trials to provide evidence for L/MICs.</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-3">
+  <header class="edition-head">
+    <div class="edition-no"><span>#3</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #3 </span>
+      <h2 class="edition-title">Meet your AI recruiter…</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--field">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🌍</span>
+<div class="bit-titles">
+<span class="bit-kind">From The Field</span>
+<h3 class="bit-title">Generative AI and Gender Bias in Recruitment</h3>
+</div></div>
+<p><a href="https://econpapers.repec.org/RePEc:arx:papers:2504.21400?ref=nep-lma" target="_blank" rel="noopener">Who Gets the Callback? Generative AI and Gender Bias</a>, shows that LLMs are not fair recruiters. When asked to recommend candidates for a set of over 332,044 real jobs in India, most models favor men, especially for higher-wage roles and for male-dominated occupations. Is it that the LLM is biased? Well, partly, but it can also be trained to be less agreeable to biases and fairer.</p>
+</div><div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Tough Question</span>
+<h3 class="bit-title">Who Does AI Recruit?</h3>
+</div></div>
+<p>On the other hand, when both workers and recruiters use AI, as in <a href="https://yanagizawadrott.com/wp-content/uploads/2025/05/FindingTalent_AgeofAI.pdf" target="_blank" rel="noopener">this teachers’ recruitment process in Uganda</a>, AI recruits more, but it is more likely to recruit applicants who have used AI for their application. Human recruiters hire less and also don’t trust AI when making recommendations (would you?).</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">AI Occupational Exposure: Impact on Clerical Jobs and Gender Dynamics</h3>
+</div></div>
+<p>ILO has updated its <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener">AI occupational exposure index</a> methodology (from 2023), as shown in the figure below, the new global estimates confirm that clerical occupations have the highest exposure levels and add some strongly digitized occupations. Overall, women are more likely to have greater exposure to AI. The positive bit, it is more about transformation of jobs than full replacement of workers. For the full interactive experience, click <a href="https://www.ilo.org/resource/article/how-might-generative-ai-impact-different-occupations#employmenteffect" target="_blank" rel="noopener">here.</a></p>
+<figure class="bit-figure"><a href="assets/img/p34_519.png" target="_blank" rel="noopener"><img src="assets/img/p34_519.png" loading="lazy" alt="Figure from the bulletin" /></a></figure>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-2">
+  <header class="edition-head">
+    <div class="edition-no"><span>#2</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #2 </span>
+      <h2 class="edition-title">Schools, Surveys, and Systems</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">✨</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">AI for Learning</h3>
+</div></div>
+<p>A <a href="https://www.ictworks.org/promise-progress-and-persistent-educational-technology-challenges/" target="_blank" rel="noopener">new review</a> of educational technology (including AI) in developing countries highlights its promise. One study found that AI-powered tools were able to boost academic performance for visually impaired students in Kenya by 47 percent. The review also notes concerns, such as</p>
+<ul class="bit-list">
+<li>“Students in low-income regions still lack access to reliable internet, electricity, or digital devices.”</li>
+<li>“Excessive screen time … was associated with reduced physical activity and behavioral problems.”</li>
+</ul>
+<p>[The topic of a <a href="https://worldbankgroup.sharepoint.com/sites/HumanCapital/SitePages/PublishingPages/Human%20Capital%20Talks%20-1715124440044.aspx?csf=1&amp;web=1&amp;e=n4Anuk&amp;OR=Teams-HL&amp;CT=1715227930085&amp;cid=33c73ff3-0bc0-4aff-b16b-4607f6c44ee4" target="_blank" rel="noopener">Human Capital Talk</a> with Jonathan Haidt last year. See also this <a href="https://ai.stanford.edu/blog/teaching/" target="_blank" rel="noopener">blog</a> on how to think about how to think about AI into learning.</p>
+</div><div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Tough Question</span>
+<h3 class="bit-title">Is AI Killing Survey Research?</h3>
+</div></div>
+<p>Human response rates have crashed from 50% to as low as 5%, while AI agents increasingly fill surveys. This <a href="https://laurenleek.substack.com/p/the-quiet-collapse-of-surveys-fewer" target="_blank" rel="noopener">&quot;quiet collapse&quot;</a> threatens everything from political polls to policy decisions. Are we entering an era where AI asks AI about humans? Or can AI be a <a href="https://www.norc.org/research/library/promise-pitfalls-ai-augmented-survey-research.html" target="_blank" rel="noopener">promising tool to enhance survey research?</a></p>
+</div><div class="bit bit--signal">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Signal In The Noise</span>
+<h3 class="bit-title">AI is One of the Most Exciting Topics in Digital Health</h3>
+</div></div>
+<p>On May 23rd at the World Health Assembly, the World Health Organization extended their <a href="https://www.who.int/news/item/23-05-2025-world-health-assembly-endorses-extension-of-the-global-digital-health-strategy-to-2027" target="_blank" rel="noopener">Global Strategy on Digital Health</a> and previously launched the <a href="https://www.who.int/initiatives/global-initiative-on-ai-for-health" target="_blank" rel="noopener">Global Initiative on AI for Health.</a> WHO Director-General Tedros Adhanom Ghebreyesus said, “Digital health is not about applications, platforms, or devices. It’s about transforming how health systems serve people—more equitably, more effectively, and with greater attention to individual needs.”</p>
+</div>
+  </div>
+</article>
+<article class="edition" id="edition-1">
+  <header class="edition-head">
+    <div class="edition-no"><span>#1</span></div>
+    <div class="edition-meta">
+      <span class="edition-label">Edition #1 </span>
+      <h2 class="edition-title">From Classrooms to Clinics</h2>
+    </div>
+  </header>
+  <div class="edition-bits">
+    <div class="bit bit--rethink">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">📰</span>
+<div class="bit-titles">
+<span class="bit-kind">Rethink This</span>
+<h3 class="bit-title">How quickly will AI make a difference for jobs?</h3>
+</div></div>
+<p>Many observers have predicted that AI will imminently transform the labor market. But a careful new study in Denmark found “no significant impact on earnings or recorded hours in any occupation” of AI chatbots up through late 2024. 📎 <a href="https://www.nber.org/papers/w33777" target="_blank" rel="noopener">NBER paper: Large Language Models, Small Labor Market Effects</a></p>
+</div><div class="bit bit--question">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">❓</span>
+<div class="bit-titles">
+<span class="bit-kind">Tough Question</span>
+<h3 class="bit-title">Will AI replace doctors?</h3>
+</div></div>
+<p>A new <a href="https://arxiv.org/pdf/2412.10849" target="_blank" rel="noopener">paper</a> claims that AI now demonstrates “superhuman performance on general medical diagnostic and management reasoning.” We continue to see evidence of <a href="https://erictopol.substack.com/p/when-doctors-with-ai-are-outperformed" target="_blank" rel="noopener">AI-alone performing better than AI-assisted at certain diagnostic tasks</a>. This doesn’t mean that the elimination of doctors is imminent, rather it shows we have a long way to go in learning how to effectively use AI. While many studies are looking at specific clinical outcomes, there are <a href="https://pubmed.ncbi.nlm.nih.gov/40053785/" target="_blank" rel="noopener">wider complexities of AI from a patient&#x27;s perspective.</a> It’s important to note that “we still lack definitive proof that these approaches, tested in research studies or pilot programs, will achieve the same success in the messy realities of everyday care.” Real-world research needed!</p>
+</div><div class="bit bit--evidence">
+<div class="bit-head">
+<span class="bit-emoji" aria-hidden="true">🧪</span>
+<div class="bit-titles">
+<span class="bit-kind">New Evidence</span>
+<h3 class="bit-title">AI in the Classroom</h3>
+</div></div>
+<p>World Bank staff are advancing the knowledge frontier on AI for education. One Bank team just published a <a href="https://openknowledge.worldbank.org/entities/publication/15e1ff08-15ae-4f7a-b2a8-d146e6c113ee" target="_blank" rel="noopener">working paper</a> from a randomized control trial which shows substantial learning gains in English instruction from use of AI for in-school tutoring in Nigeria. And Microsoft CEO Satya Nadella featured another Bank pilot in his <a href="https://www.youtube.com/live/SVkv-AtRBDY?t=6945s" target="_blank" rel="noopener">keynote address</a> at a recent event. This one uses AI to assist teachers in Lima, Peru. See the writeup <a href="https://news.microsoft.com/source/latam/features/ai/world-bank-peru-teachers-copilot/?lang=en" target="_blank" rel="noopener">here</a>. A formal evaluation is ongoing.</p>
+</div>
+  </div>
+</article>
+<div class="no-results" id="noResults">No bits match your search. 🤔</div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="logo">AI &amp; Human Capital Bits</div>
+    <p><em>AI &amp; Human Capital Bits</em> is an initiative of the Human Capital Project by Gabriel Demombynes, Matt Hulse, Ezequiel Molina, Ana María Muñoz Boudet, Aditi Kadam, and Michael Weber — a regular update with three quick bits of emerging knowledge on AI and human capital.</p>
+    <p style="font-size:13px;color:#8ba3c7;">This archive site collects all editions in one place. Links open the original public sources in a new tab.</p>
+  </div>
+</footer>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  const chips = [...document.querySelectorAll('.chip')];
+  const editions = [...document.querySelectorAll('.edition')];
+  const search = document.getElementById('search');
+  const clearBtn = document.getElementById('clearSearch');
+  const countEl = document.getElementById('searchCount');
+  const noResults = document.getElementById('noResults');
+  const toTop = document.getElementById('toTop');
+
+  /* scrollspy */
+  const byId = Object.fromEntries(chips.map(c => [c.dataset.target, c]));
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        chips.forEach(c => c.classList.remove('active'));
+        const c = byId[e.target.id];
+        if (c) { c.classList.add('active'); c.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' }); }
+      }
+    });
+  }, { rootMargin:'-15% 0px -75% 0px' });
+  editions.forEach(ed => spy.observe(ed));
+
+  /* search */
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  const editionText = editions.map(ed => norm(ed.textContent));
+  let timer;
+  function runSearch() {
+    const q = norm(search.value.trim());
+    clearBtn.style.display = q ? 'block' : 'none';
+    let shown = 0;
+    editions.forEach((ed, i) => {
+      const bits = [...ed.querySelectorAll('.bit')];
+      if (!q) { ed.style.display = ''; bits.forEach(b => b.style.display = ''); return; }
+      let any = false;
+      bits.forEach(b => {
+        const hit = norm(b.textContent).includes(q) ;
+        b.style.display = hit ? '' : 'none';
+        if (hit) any = true;
+      });
+      const headHit = norm(ed.querySelector('.edition-head').textContent).includes(q);
+      if (headHit) { bits.forEach(b => b.style.display = ''); any = true; }
+      ed.style.display = any ? '' : 'none';
+      if (any) shown++;
+    });
+    if (q) {
+      countEl.style.display = 'block';
+      countEl.textContent = shown ? `Showing matches in ${shown} edition${shown === 1 ? '' : 's'}` : '';
+      noResults.style.display = shown ? 'none' : 'block';
+    } else {
+      countEl.style.display = 'none';
+      noResults.style.display = 'none';
+    }
+  }
+  search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(runSearch, 140); });
+  clearBtn.addEventListener('click', () => { search.value = ''; runSearch(); search.focus(); });
+
+  /* back-to-top */
+  addEventListener('scroll', () => { toTop.style.display = scrollY > 900 ? 'block' : 'none'; }, { passive:true });
+  toTop.addEventListener('click', () => scrollTo({ top:0, behavior:'smooth' }));
+})();
+</script>
+</body>
+</html>
